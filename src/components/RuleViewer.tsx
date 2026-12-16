@@ -65,14 +65,18 @@ export function RuleViewer({
   }, [activeFile]);
 
   // React to back/forward navigation that changes ?rule= externally.
-  useEffect(() => {
-    const idx = findIdxBySlug(searchParams.get("rule"));
+  // Adjusting state during render when the URL value changes avoids a
+  // second render pass from setState inside an effect.
+  const urlRule = searchParams.get("rule");
+  const [seenUrlRule, setSeenUrlRule] = useState(urlRule);
+  if (urlRule !== seenUrlRule) {
+    setSeenUrlRule(urlRule);
+    const idx = findIdxBySlug(urlRule);
     if (idx >= 0 && idx !== activeFile) {
       setActiveFile(idx);
       setActiveLayer(0);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }
 
   const file = nonEmpty[Math.min(activeFile, Math.max(0, nonEmpty.length - 1))];
   const layers = useMemo(() => (file ? buildLayers(file) : []), [file]);

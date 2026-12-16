@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
+### Fixed
+
+- `npm audit` goes from 21 vulnerabilities (2 critical: `next`, `cross-spawn`) to 0. Updated Next.js and eslint-config-next to 16.5.2, React to 19.3.1, and minor versions of Tailwind CSS, tsx and type packages. ([#3](https://github.com/suenot/karabiner-visualizer/issues/3))
+- `npm run lint` passes again. The rule page follows back/forward navigation of `?rule=` without calling setState inside an effect.
+
+### Added
+
+- GitHub Actions CI: lint, tests, type check, build and `npm audit --audit-level=high` on every push and pull request.
+
 ## [0.2.0] - 2026-12-16
 
 ### Fixed
@@ -32,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The default rules are fetched at build time, so the page makes no GitHub requests at runtime.
 
-[Unreleased]: https://github.com/suenot/karabiner-visualizer/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/suenot/karabiner-visualizer/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/suenot/karabiner-visualizer/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/suenot/karabiner-visualizer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/suenot/karabiner-visualizer/releases/tag/v0.1.0
