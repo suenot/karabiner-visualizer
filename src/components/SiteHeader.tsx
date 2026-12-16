@@ -1,4 +1,5 @@
 import Link from "next/link";
+import pkg from "../../package.json";
 
 type Current = "constructor" | "user";
 
@@ -27,14 +28,24 @@ export function SiteHeader({ current }: { current?: Current }) {
           @suenot
         </Link>
       </div>
-      <a
-        href="https://github.com/suenot/karabiner-visualizer"
-        target="_blank"
-        rel="noreferrer"
-        className="text-xs text-zinc-500 hover:text-zinc-200 underline decoration-zinc-700"
-      >
-        source ↗
-      </a>
+      <div className="flex items-center gap-3 text-xs text-zinc-500">
+        <a
+          href="https://github.com/suenot/karabiner-visualizer/blob/main/CHANGELOG.md"
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-zinc-200"
+        >
+          v{pkg.version}
+        </a>
+        <a
+          href="https://github.com/suenot/karabiner-visualizer"
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-zinc-200 underline decoration-zinc-700"
+        >
+          source ↗
+        </a>
+      </div>
     </nav>
   );
 }

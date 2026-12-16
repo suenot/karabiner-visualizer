@@ -4,6 +4,7 @@ import { toAhk } from "./ahk";
 import { toKeyd } from "./keyd";
 import { toXremap } from "./xremap";
 import { toKmonad } from "./kmonad";
+import { toPcRuleFile } from "./pc-idioms";
 
 export type TargetId = "karabiner" | "kanata" | "ahk" | "keyd" | "xremap" | "kmonad";
 
@@ -31,7 +32,7 @@ export const TARGETS: TargetSpec[] = [
     os: "Linux · Windows · macOS",
     ext: "kbd",
     language: "lisp",
-    convert: toKanata,
+    convert: (f) => toKanata(toPcRuleFile(f)),
   },
   {
     id: "ahk",
@@ -39,7 +40,7 @@ export const TARGETS: TargetSpec[] = [
     os: "Windows",
     ext: "ahk",
     language: "ahk",
-    convert: toAhk,
+    convert: (f) => toAhk(toPcRuleFile(f)),
   },
   {
     id: "keyd",
@@ -47,7 +48,7 @@ export const TARGETS: TargetSpec[] = [
     os: "Linux",
     ext: "conf",
     language: "ini",
-    convert: toKeyd,
+    convert: (f) => toKeyd(toPcRuleFile(f)),
   },
   {
     id: "xremap",
@@ -55,7 +56,7 @@ export const TARGETS: TargetSpec[] = [
     os: "Linux",
     ext: "yml",
     language: "yaml",
-    convert: toXremap,
+    convert: (f) => toXremap(toPcRuleFile(f)),
   },
   {
     id: "kmonad",
@@ -63,7 +64,7 @@ export const TARGETS: TargetSpec[] = [
     os: "Linux · Windows · macOS",
     ext: "kbd",
     language: "lisp",
-    convert: toKmonad,
+    convert: (f) => toKmonad(toPcRuleFile(f)),
   },
 ];
 
