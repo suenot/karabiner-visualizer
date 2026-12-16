@@ -1,13 +1,14 @@
 {
   "name": "karabiner-visualizer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/prefetch-rules.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx --test src/lib/converters/*.test.ts"
   },
   "dependencies": {
     "next": "16.2.6",

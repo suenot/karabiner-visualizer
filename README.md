@@ -19,6 +19,22 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-## Project status
+## Ports
 
-Scaffolding. UI for loading rule JSON and rendering SVG keymaps will be added incrementally.
+Each rule can be exported to kanata, AutoHotkey v2, keyd, xremap and KMonad. To regenerate the ports in the rules repo (a sibling checkout at `../karabiner`):
+
+```bash
+npx tsx scripts/generate-ports.ts
+```
+
+The macOS text-navigation shortcuts are translated for PCs: Command + Left/Right becomes Home/End, Command + Up/Down becomes Ctrl + Home/End, Option + Left/Right becomes Ctrl + Left/Right.
+
+## Tests
+
+```bash
+npm test
+```
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).

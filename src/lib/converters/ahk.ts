@@ -1,4 +1,4 @@
-import type { RuleFile, Manipulator, Modifier } from "../karabiner";
+import type { RuleFile, Modifier } from "../karabiner";
 import { fromMods } from "../format";
 import { toKey } from "./keymap";
 
