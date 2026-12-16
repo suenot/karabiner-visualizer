@@ -64,9 +64,7 @@ export function Constructor() {
       const savedName = localStorage.getItem("karabiner-visualizer:draft-name");
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setSource(saved);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (savedName) setName(savedName);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved) setActivePreset(null);
     } catch {
       /* ignore quota / private mode */
